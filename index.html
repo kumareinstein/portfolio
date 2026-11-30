@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roshan Kumar — Software & Web Developer | Python, Data Science & Content Creator</title>
+  <meta name="description" content="Portfolio of Roshan Kumar — Software Developer, Web Developer, Python & Data Science Enthusiast, and Independent Content Creator (100K+ audience) from Patna, Bihar, India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #ff551a;
+      --text-primary: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0b0d;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      line-height: 1.5;
+    }
+
+    /* Fixed Scroll-Animation Canvas */
+    #canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      padding: 24px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-light {
+      background: #fff;
+      color: #111;
+    }
+
+    .btn-pill-light .btn-circle {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-pill-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-pill-accent .btn-circle {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 52px;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin: auto 0;
+      padding: 48px 0 36px;
+    }
+
+    .hero-left {
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-size: clamp(46px, 6.4vw, 80px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .hero-headline {
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 16px;
+    }
+
+    .hero-supporting {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-right {
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-location {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+    }
+
+    /* 4-Column Highlights */
+    .hero-services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .service-item .service-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .service-item .service-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Shared Section Styling */
+    .section-block {
+      padding: 80px 0;
+      background: transparent;
+    }
+
+    .section-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-copy {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      background: transparent;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Experience Section */
+    .exp-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .exp-role {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .exp-meta {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-list li {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .exp-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .exp-highlight {
+      border: 1px solid rgba(255, 85, 26, 0.4);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .exp-highlight strong {
+      display: block;
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .exp-highlight span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Projects Preview Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-cat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Achievements Section */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .achievement-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .achievement-card strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .achievement-card span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-info-item strong {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .contact-info-item a,
+    .contact-info-item span {
+      font-size: 14px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contact-form {
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 1024px) {
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .exp-card,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-main {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-services,
+      .skills-grid,
+      .projects-grid,
+      .achievements-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <header>
+        <div class="container nav-inner">
+          <a href="#home" class="logo">Roshan Kumar</a>
+          <nav class="nav-right" aria-label="Primary Navigation">
+            <ul class="nav-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="projects.html">Projects</a></li>
+            </ul>
+            <a href="#contact" class="btn-pill btn-pill-light">
+              <span>Contact Me</span>
+              <span class="btn-circle">→</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="container hero-main">
+        <div class="hero-left">
+          <p class="hero-eyebrow">Software Developer | Web Developer | Python &amp; Data Science Enthusiast | Content Creator</p>
+          <h1 class="hero-title">Hi, I'm Roshan Kumar</h1>
+          <p class="hero-headline">Building Digital Experiences, Intelligent Systems &amp; Creative Solutions.</p>
+          <p class="hero-supporting">
+            I'm a Software Developer, Web Developer, Python and Data Science Enthusiast, and Content Creator passionate about building innovative digital products and solving real-world problems.
+          </p>
+          <div class="hero-cta-row">
+            <a href="projects.html" class="btn-pill btn-pill-accent">
+              <span>Explore My Projects</span>
+              <span class="btn-circle">→</span>
+            </a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+            <a href="#about" class="btn-outline" title="Resume Overview">Download Resume</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="hero-location">Patna, Bihar, India</p>
+          <div class="social-row">
+            <a href="https://github.com/kumareinstein" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/kumar-roshan-8831b6204/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            <a href="mailto:kumar.roshank9316@gmail.com" class="social-link">Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-services">
+        <div class="service-item">
+          <span class="service-num">#01</span>
+          <span class="service-name">Software &amp; Full Stack Web Dev</span>
+        </div>
+        <div class="service-item">
+          <span class="service-num">#02</span>
+          <span class="service-name">Python &amp; Data Science</span>
+        </div>
+        <div class="service-item">
+          <span class="service-num">#03</span>
+          <span class="service-name">AI Agents &amp; Autonomous Systems</span>
+        </div>
+        <div class="service-item">
+          <span class="service-num">#04</span>
+          <span class="service-name">Creative Tech &amp; Content (100K+)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section-block" id="about">
+      <div class="container">
+        <p class="section-eyebrow">About Me</p>
+        <h2 class="section-heading">Engineering Products Where Code Meets Creativity</h2>
+        <div class="about-grid">
+          <div>
+            <p class="about-copy">
+              I'm Roshan Kumar, a passionate Software Developer, Web Developer, Python and Data Science Enthusiast, and Independent Content Creator based in Patna, Bihar, India. I enjoy turning complex problems into clean, scalable software and intuitive web experiences.
+            </p>
+            <p class="about-copy">
+              Alongside building full-stack applications, search architectures, and AI-powered creative tools, I have grown a 100,000+ audience as an independent creator—giving me a strong edge in product storytelling, audience analytics, and digital growth.
+            </p>
+          </div>
+          <div>
+            <div class="interest-tags">
+              <span class="tag-pill">Software Development</span>
+              <span class="tag-pill">Full Stack Web Development</span>
+              <span class="tag-pill">Python Programming</span>
+              <span class="tag-pill">Data Science &amp; Data Analytics</span>
+              <span class="tag-pill">Artificial Intelligence &amp; AI Agents</span>
+              <span class="tag-pill">Machine Learning &amp; Autonomous Systems</span>
+              <span class="tag-pill">Digital Marketing &amp; Content Creation</span>
+              <span class="tag-pill">Creative Technology</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section-block" id="skills">
+      <div class="container">
+        <p class="section-eyebrow">Technical Skills</p>
+        <h2 class="section-heading">Tools, Languages &amp; Domains</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">Java</span>
+              <span class="skill-badge">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Web Development</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">HTML5</span>
+              <span class="skill-badge">CSS3</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">Responsive Web Design</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Data Science</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">Pandas</span>
+              <span class="skill-badge">NumPy</span>
+              <span class="skill-badge">Data Analysis</span>
+              <span class="skill-badge">Data Visualization</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Software Engineering</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">Object-Oriented Programming (OOP)</span>
+              <span class="skill-badge">Data Structures</span>
+              <span class="skill-badge">Algorithms</span>
+              <span class="skill-badge">Problem Solving</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Backend &amp; Systems</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">Key-Value Storage</span>
+              <span class="skill-badge">In-Memory Databases</span>
+              <span class="skill-badge">Search Engine Development</span>
+              <span class="skill-badge">System Design</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>AI &amp; Digital Marketing</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">AI Agents</span>
+              <span class="skill-badge">Autonomous Systems</span>
+              <span class="skill-badge">Self-Learning Systems</span>
+              <span class="skill-badge">Content Strategy</span>
+              <span class="skill-badge">Social Media Marketing</span>
+              <span class="skill-badge">Audience Growth</span>
+              <span class="skill-badge">Brand Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section-block" id="experience">
+      <div class="container">
+        <p class="section-eyebrow">Experience</p>
+        <h2 class="section-heading">Creator &amp; Digital Growth</h2>
+        <div class="exp-card">
+          <div>
+            <h3 class="exp-role">Independent Content Creator</h3>
+            <p class="exp-meta">YouTube · Since 2023</p>
+            <ul class="exp-list">
+              <li>Built and grew a social media audience of 100,000+ followers.</li>
+              <li>Developed and executed content marketing strategies.</li>
+              <li>Managed end-to-end content production, including ideation, scripting, editing, publishing, and community management.</li>
+              <li>Analyzed audience interests and content performance.</li>
+              <li>Developed expertise in digital marketing, personal branding, communication, and audience analytics.</li>
+            </ul>
+          </div>
+          <div class="exp-highlight">
+            <strong>100K+</strong>
+            <span>Social Media Audience Built Since 2023</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section-block" id="projects-preview">
+      <div class="container">
+        <p class="section-eyebrow">Featured Projects</p>
+        <h2 class="section-heading">Selected Technical Work</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <span class="project-cat">Full Stack · Local Commerce</span>
+              <h3>NikatGO – Seen Online Buy Offline</h3>
+              <p>A local product discovery platform helping customers find products at nearby shops without visiting multiple stores.</p>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">React.js</span>
+              <span class="skill-badge">Node.js</span>
+              <span class="skill-badge">Express.js</span>
+              <span class="skill-badge">MongoDB</span>
+              <span class="skill-badge">Google Maps API</span>
+              <span class="skill-badge">JWT</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <span class="project-cat">Creative Technology · AI Design</span>
+              <h3>ChaapStudio – Affordable Creative Design Platform</h3>
+              <p>An affordable digital creative platform for students, creators, freelancers, and small businesses with AI-powered design tools.</p>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">AI Design Studio</span>
+              <span class="skill-badge">Photo &amp; Video Editing</span>
+              <span class="skill-badge">Logo Maker</span>
+              <span class="skill-badge">User Dashboard</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <span class="project-cat">Search Architecture · Systems</span>
+              <h3>Private Search Engine</h3>
+              <p>An independent private search engine developed to explore search architecture, data indexing, and efficient information retrieval.</p>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">Data Indexing</span>
+              <span class="skill-badge">Information Retrieval</span>
+              <span class="skill-badge">System Design</span>
+            </div>
+          </article>
+        </div>
+        <div style="margin-top: 28px;">
+          <a href="projects.html" class="btn-pill btn-pill-accent">
+            <span>View Full Project Details</span>
+            <span class="btn-circle">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section-block" id="achievements">
+      <div class="container">
+        <p class="section-eyebrow">Achievements</p>
+        <h2 class="section-heading">Milestones &amp; Focus Areas</h2>
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <strong>100K+</strong>
+            <span>Social Media Audience</span>
+          </div>
+          <div class="achievement-card">
+            <strong>3</strong>
+            <span>Featured Technical Projects</span>
+          </div>
+          <div class="achievement-card">
+            <strong>Full Stack</strong>
+            <span>Software &amp; Web Development</span>
+          </div>
+          <div class="achievement-card">
+            <strong>AI &amp; Data</strong>
+            <span>AI Agents &amp; Data Science Interests</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-block" id="contact">
+      <div class="container">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="section-heading">Let's Connect</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="about-copy">
+              Open to software development roles, full-stack web projects, Python &amp; Data Science collaborations, and creative technology opportunities.
+            </p>
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <strong>Email</strong>
+                <a href="mailto:kumar.roshank9316@gmail.com">kumar.roshank9316@gmail.com</a>
+              </div>
+              <div class="contact-info-item">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/kumar-roshan-8831b6204/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kumar-roshan-8831b6204</a>
+              </div>
+              <div class="contact-info-item">
+                <strong>GitHub</strong>
+                <a href="https://github.com/kumareinstein" target="_blank" rel="noopener noreferrer">github.com/kumareinstein</a>
+              </div>
+              <div class="contact-info-item">
+                <strong>Location</strong>
+                <span>Patna, Bihar, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <input type="text" id="name" name="name" placeholder="Your Name" required aria-label="Your Name" />
+              <input type="email" id="email" name="email" placeholder="Your Email" required aria-label="Your Email" />
+            </div>
+            <input type="text" id="subject" name="subject" placeholder="Subject" required aria-label="Subject" />
+            <textarea id="message" name="message" rows="4" placeholder="Your Message" required aria-label="Your Message"></textarea>
+            <button type="submit" class="btn-pill btn-pill-accent" style="align-self: flex-start;">
+              <span>Send Message</span>
+              <span class="btn-circle">→</span>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Roshan Kumar. Patna, Bihar, India.</span>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="https://github.com/kumareinstein" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kumar-roshan-8831b6204/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:kumar.roshank9316@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const frameCount = 238;
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const currentFramePath = (index) =>
+      `smooth_video_a9600026-ezgif-split/ezgif-frame-${String(index + 1).padStart(3, '0')}.jpg`;
+
+    const images = new Array(frameCount);
+    let targetFrame = 0;
+    let currentFrame = 0;
+    let lastDrawnFrame = -1;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      lastDrawnFrame = -1;
+      drawFrame(Math.round(currentFrame));
+    }
+
+    function drawFrame(index) {
+      const img = images[index];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, dx, dy, dw, dh);
+      lastDrawnFrame = index;
+    }
+
+    for (let i = 0; i < frameCount; i++) {
+      const img = new Image();
+      img.src = currentFramePath(i);
+      if (i === 0) {
+        img.onload = () => drawFrame(0);
+      }
+      images[i] = img;
+    }
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      targetFrame = progress * (frameCount - 1);
+    }, { passive: true });
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function animate() {
+      currentFrame += (targetFrame - currentFrame) * 0.12;
+      const frameIndex = Math.min(frameCount - 1, Math.max(0, Math.round(currentFrame)));
+
+      if (frameIndex !== lastDrawnFrame) {
+        drawFrame(frameIndex);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    // Contact Form Validation (opens mailto since no backend is configured)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        formStatus.textContent = 'Please fill in all fields before submitting.';
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        formStatus.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      const mailtoUrl = `mailto:kumar.roshank9316@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+      formStatus.textContent = 'Opening your email client to send this message directly to kumar.roshank9316@gmail.com.';
+      window.location.href = mailtoUrl;
+    });
+  </script>
+</body>
+</html>

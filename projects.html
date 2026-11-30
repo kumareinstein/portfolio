@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Roshan Kumar | Software & Web Developer</title>
+  <meta name="description" content="Explore technical projects by Roshan Kumar: NikatGO (Full Stack Local Commerce), ChaapStudio (AI-Powered Creative Design Platform), and Private Search Engine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #ff551a;
+      --text-primary: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.7);
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 8%, #22140e 0%, #131316 42%, #0d0d10 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      padding: 24px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-light {
+      background: #fff;
+      color: #111;
+    }
+
+    .btn-pill-light .btn-circle {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-pill-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-pill-accent .btn-circle {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .btn-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* Section 1: Page Title & Subtext */
+    .page-hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-size: clamp(42px, 5.8vw, 72px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .page-subtext {
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* Section 2: Featured Projects (Detailed Cards) */
+    .section-block {
+      padding: 64px 0;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .case-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 85, 26, 0.55);
+    }
+
+    .case-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .case-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .case-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-badge {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Section 3: Technical Architecture & Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .cap-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cap-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .cap-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Section 4: CTA Band */
+    .cta-band {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 44px;
+      background: linear-gradient(135deg, rgba(255, 85, 26, 0.14), rgba(255, 255, 255, 0.02));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-band p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 0;
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 1024px) {
+      .featured-grid,
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .cta-band {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Roshan Kumar</a>
+      <nav class="nav-right" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+        </ul>
+        <a href="index.html#contact" class="btn-pill btn-pill-light">
+          <span>Contact Me</span>
+          <span class="btn-circle">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Title & Subtext -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Portfolio Archive</p>
+        <h1 class="page-title">Projects</h1>
+        <p class="page-subtext">
+          Three featured technical projects spanning full-stack local commerce, AI-powered creative design, and independent search engine architecture.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Featured Projects -->
+    <section class="section-block">
+      <div class="container">
+        <h2 class="section-heading">Featured Technical Projects</h2>
+        <div class="featured-grid">
+          <!-- Project 1: NikatGO -->
+          <article class="case-card">
+            <div>
+              <span class="case-tag">Project 01 · Full Stack Web App</span>
+              <h3>NikatGO – Seen Online Buy Offline</h3>
+              <p class="case-desc">
+                A local product discovery platform that helps customers find products available at nearby shops without visiting multiple stores.
+              </p>
+              <ul class="feature-list">
+                <li>Local shopkeepers can list their products.</li>
+                <li>Customers can search for products and check availability.</li>
+                <li>Users can find shops where products are available.</li>
+                <li>Helps customers save time and supports local businesses.</li>
+              </ul>
+            </div>
+            <div class="tech-badges">
+              <span class="tech-badge">React.js</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Express.js</span>
+              <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">REST API</span>
+              <span class="tech-badge">Google Maps API</span>
+              <span class="tech-badge">JWT</span>
+              <span class="tech-badge">Git &amp; GitHub</span>
+            </div>
+          </article>
+
+          <!-- Project 2: ChaapStudio -->
+          <article class="case-card">
+            <div>
+              <span class="case-tag">Project 02 · Creative Technology &amp; AI</span>
+              <h3>ChaapStudio – Affordable Creative Design Platform</h3>
+              <p class="case-desc">
+                An affordable digital creative platform for students, creators, freelancers, beginners, and small businesses.
+              </p>
+              <ul class="feature-list">
+                <li>AI-powered design studio.</li>
+                <li>Poster, banner, thumbnail, and graphic creation.</li>
+                <li>Photo editing and video editing capabilities.</li>
+                <li>Logo maker &amp; social media template library.</li>
+                <li>User dashboard to manage projects &amp; saved designs.</li>
+                <li>Freemium subscription model with free and paid plans.</li>
+              </ul>
+            </div>
+            <div class="tech-badges">
+              <span class="tech-badge">Creative Technology</span>
+              <span class="tech-badge">AI-Powered Design</span>
+              <span class="tech-badge">Digital Content Creation</span>
+              <span class="tech-badge">Freemium SaaS</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Private Search Engine -->
+          <article class="case-card">
+            <div>
+              <span class="case-tag">Project 03 · Search &amp; Information Retrieval</span>
+              <h3>Private Search Engine</h3>
+              <p class="case-desc">
+                An independent private search engine developed to explore search architecture and information retrieval.
+              </p>
+              <ul class="feature-list">
+                <li>Data indexing and information organization.</li>
+                <li>Search functionality and efficient data retrieval.</li>
+                <li>Search system design and architecture exploration.</li>
+              </ul>
+            </div>
+            <div class="tech-badges">
+              <span class="tech-badge">Search Engine Development</span>
+              <span class="tech-badge">Data Indexing</span>
+              <span class="tech-badge">Information Retrieval</span>
+              <span class="tech-badge">System Design</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Core Engineering Pillars -->
+    <section class="section-block" style="padding-top: 8px;">
+      <div class="container">
+        <h2 class="section-heading">Engineering &amp; Product Approach</h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <h3>Full Stack &amp; APIs</h3>
+            <p>Building end-to-end web applications with React.js, Node.js, Express.js, MongoDB, REST APIs, and JWT authentication.</p>
+          </div>
+          <div class="cap-card">
+            <h3>Systems &amp; Retrieval</h3>
+            <p>Designing key-value storage, in-memory databases, data indexing, and efficient search retrieval architectures.</p>
+          </div>
+          <div class="cap-card">
+            <h3>Creative Tech &amp; AI</h3>
+            <p>Combining AI-powered workflows with creator-first UX, informed by growing a 100K+ digital audience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: CTA Band -->
+    <section class="section-block" style="padding-top: 8px;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Interested in working together?</h2>
+            <p>Reach out to discuss software engineering roles, web development, or creative technology projects.</p>
+          </div>
+          <a href="index.html#contact" class="btn-pill btn-pill-accent">
+            <span>Contact Me</span>
+            <span class="btn-circle">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Roshan Kumar. Patna, Bihar, India.</span>
+      <div class="footer-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="https://github.com/kumareinstein" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kumar-roshan-8831b6204/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:kumar.roshank9316@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
